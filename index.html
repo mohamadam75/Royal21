@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>بازی ۲۱</title>
+<link rel="stylesheet" href="style.css?v=15">
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <button id="menuBtn" class="menu-btn">☰</button>
+    <div>
+      <h1>🎴 بازی ۲۱</h1>
+      <p>بازی آنلاین چندنفره</p>
+    </div>
+  </div>
+  <div class="header-right">
+    <div class="balance"><span id="signedInName">مهمان</span> · موجودی ژتون: <strong id="wallet">۰</strong> ریال</div><button id="signOutBtn" class="signout-btn hidden" type="button">خروج</button>
+  </div>
+</header>
+
+<aside id="sideMenu" class="side-menu">
+  <div class="menu-head">
+    <strong>منو</strong>
+    <button id="menuClose">×</button>
+  </div>
+  <button id="rulesBtn" class="menu-item">📖 قوانین بازی</button>
+  <button id="winLossBtn" class="menu-item hidden">📊 گزارش برد و باخت بازیکنان</button>
+  <button id="balanceBtn" class="menu-item">💰 موجودی و شارژ حساب</button>
+  <button id="withdrawBtn" class="menu-item">💸 درخواست برداشت ژتون</button>
+  <button id="chipRequestBtn" class="menu-item">🪙 درخواست شارژ ژتون</button>
+  <button id="profileSettingsBtn" class="menu-item">👤 تنظیمات حساب</button>
+  <button id="adminPanelBtn" class="menu-item hidden">🛠 تنظیمات مدیریت</button>
+</aside>
+<div id="menuOverlay" class="menu-overlay"></div>
+
+<div id="rulesModal" class="rules-modal hidden">
+  <div class="rules-card">
+    <button id="rulesClose" class="close">×</button>
+    <h2>قوانین بازی ۲۱</h2>
+    <div class="rules-content">
+      <h3>۱. تعداد بازیکنان و شروع بازی</h3>
+      <p>هر میز با ۲ تا ۶ بازیکن بازی می‌شود. همه وارد میز می‌شوند و با زدن «شروع دست / آس‌کشی»، بانکدار مشخص می‌شود.</p>
+      <h3>۲. انتخاب بانکدار با آس‌کشی</h3>
+      <p>کارت‌ها به نوبت و از یک نقطه تصادفی بین بازیکنان پخش می‌شوند. اولین بازیکنی که آس بگیرد، بانکدار دست اول می‌شود. آس‌کشی فقط برای تعیین بانکدار ابتدای بازی یا پس از رأی‌گیری آس‌کشی مجدد انجام می‌شود.</p>
+      <h3>۳. ارزش کارت‌ها</h3>
+      <p>کارت‌های ۱ تا ۵ در بازی نیستند. کارت‌های ۶ تا ۱۰ به اندازه عدد خودشان حساب می‌شوند. سرباز (J) برابر ۲، بی‌بی (Q) برابر ۳، شاه (K) برابر ۴ و آس (A) برابر ۱۱ است.</p>
+      <h3>۴. هدف و حالت‌های برد</h3>
+      <p>هدف رسیدن به ۲۱ بدون عبور از آن است. آس + آس و آس + ۱۰ برد ویژه هستند. داشتن ۵ کارت با مجموع دقیق ۲۱ هم برد ویژه است. اگر مجموع کارت‌ها از ۲۱ بیشتر شود، بازیکن می‌بازد.</p>
+      <h3>۵. نوبت بازی</h3>
+      <p>بعد از بانکدار، بازیکنان به ترتیب از سمت راست او و یکی‌یکی بازی می‌کنند. هر بازیکن می‌تواند کارت بکشد یا با «بستم» نوبتش را تمام کند. دکمه «دو کارت بده» دو کارت پشت سر هم می‌دهد. بعد از بازیکنان، نوبت بانکدار می‌شود.</p>
+      <h3>۶. شرط و بانکت</h3>
+      <p>شرط معمول هر دست به اندازه مبلغ پایه میز است. با گزینه «بانکت» می‌توان شرط بیشتری انتخاب کرد؛ اما شرط نباید از موجودی کیف پول بازیکن یا موجودی بانک وسط بیشتر باشد. مبلغ کامل شرط هنگام برد یا باخت محاسبه می‌شود.</p>
+      <h3>۷. برد، باخت و مساوی</h3>
+      <p>برنده از بانک وسط ژتون می‌گیرد و بازنده ژتون شرط را به بانک اضافه می‌کند. در صورت مساوی شدن امتیاز، برنده بانکدار است. نتیجه هر دست در موجودی و گزارش برد و باخت ثبت می‌شود.</p>
+      <h3>۸. سرمایه و دوره بانکداری</h3>
+      <p>بانکدار در ابتدای دوره، سه برابر مبلغ پایه میز را از کیف پولش وارد بانک وسط می‌کند. بانکدار حداکثر ۳ دست بانکدار می‌ماند. موجودی بانک در طول دوره کم و زیاد می‌شود و در پایان دوره، باقی‌مانده بانک به کیف پول بانکدار برمی‌گردد؛ سپس بانکدار بعدی سه برابر مبلغ پایه را وارد بانک می‌کند.</p>
+      <h3>۹. تحویل بانکداری و پایان آن</h3>
+      <p>وقتی موجودی بانک به ۹ برابر مبلغ پایه برسد، بانکدار می‌تواند پس از پایان دست جاری، بانکداری را تحویل دهد. اگر بانک خالی شود یا دوره ۳ دستی تمام شود نیز نوبت بانکدار بعدی می‌رسد.</p>
+      <h3>۱۰. رأی‌گیری پایان چرخه</h3>
+      <p>پس از اینکه همه بازیکنان نوبت بانکداری خود را کامل کردند، همه رأی می‌دهند: ترتیب فعلی بانکداری ادامه پیدا کند یا بانکدار با آس‌کشی دوباره انتخاب شود. گزینه دارای رأی بیشتر اجرا می‌شود؛ در تساوی، ترتیب فعلی ادامه پیدا می‌کند.</p>
+      <h3>۱۱. زمان بازی و تمدید</h3>
+      <p>زمان بازی از شروع آس‌کشی محاسبه می‌شود. بعد از یک ساعت، در پایان دوره بانکداری جاری رأی‌گیری تمدید نمایش داده می‌شود و بازیکنان بین ۱، ۲ یا ۳ ساعت انتخاب می‌کنند. پس از پایان زمان تمدید، در پایان دوره بانکداری دوباره رأی‌گیری می‌شود؛ این بار گزینه پایان بازی هم وجود دارد. هر نفر در هر رأی‌گیری فقط یک بار رأی می‌دهد. چت و وویس هنگام رأی‌گیری باز می‌مانند.</p>
+      <h3>۱۲. زمان نوبت و ادامه خودکار</h3>
+      <p>برای هر نوبت زمان محدود وجود دارد و تایمر کنار آواتار بازیکن فعال نمایش داده می‌شود. تایمر با ساعت سرور هماهنگ است. پس از ثبت نتیجه دست، بازی به‌صورت خودکار به دست بعدی می‌رود.</p>
+      <p class="rules-note">یادآوری: ژتون‌ها فقط برای بازی هستند و ارزش نقدی یا قابلیت تبدیل به پول واقعی ندارند.</p>
+    </div>
+  </div>
+</div>
+
+<div id="authGate" class="auth-gate">
+  <form id="authForm" class="auth-card">
+    <div class="auth-brand">🎴</div>
+    <h2 id="authHeading">ورود به بازی ۲۱</h2>
+    <p id="authIntro">برای انتخاب میز و بازی با دیگران وارد حساب خود شوید.</p>
+    <label for="authUsername" id="usernameLabel" class="hidden">نام کاربری</label>
+    <input id="authUsername" class="auth-input hidden" autocomplete="username" minlength="3" maxlength="24" placeholder="نام کاربری">
+    <label for="authEmail">ایمیل</label>
+    <input id="authEmail" class="auth-input" type="email" autocomplete="email" required placeholder="you@example.com">
+    <label for="authPassword">رمز عبور</label>
+    <input id="authPassword" class="auth-input" type="password" autocomplete="current-password" minlength="8" required placeholder="حداقل ۸ کاراکتر">
+    <button id="authSubmit" class="auth-submit" type="submit">ورود</button>
+    <button id="authModeToggle" class="auth-switch" type="button">حساب ندارید؟ ثبت‌نام کنید</button>
+    <p id="authStatus" class="auth-status" role="status"></p>
+  </form>
+</div>
+
+<main>
+  <section class="hero">
+    <h2>انتخاب میز</h2>
+    <p>میز را انتخاب کنید. حداقل موجودی ورود ۴ برابر مبلغ پایه است.</p><small class="demo-disclaimer">ژتون‌ها برای استفاده در بازی هستند و قابل تبدیل به پول واقعی نیستند.</small>
+  </section>
+  <section id="tables" class="tables"></section>
+</main>
+
+<div id="modal" class="modal hidden">
+  <div class="modal-card">
+    <button id="closeModal" class="close">×</button>
+    <div class="table-topbar">
+      <h2 id="modalTitle"></h2>
+            <details class="table-actions-menu" id="tableActionsMenu">
+            <summary aria-label="ابزارهای میز"><span class="table-menu-icon">☰</span><span>ابزارهای میز</span><span class="table-menu-chevron">⌄</span></summary>
+            <div class="table-utility-bar" aria-label="ابزارهای میز">
+              <button id="pauseOnlineTable" class="utility-btn secondary hidden" type="button" title="خروج موقت">⏸ خروج موقت</button>
+              <button id="leaveOnlineTable" class="utility-btn leave-btn secondary hidden" type="button" title="ترک میز">🚪 ترک میز</button>
+              <button id="leaveSpectator" class="utility-btn leave-btn secondary hidden" type="button">خروج از تماشا</button>
+              <div class="social-tools">
+                <button id="soundToggle" class="social-btn" title="صدای کشیدن کارت">🔊 صدا</button>
+                <button id="voiceBtn" class="social-btn">🎙 وویس</button>
+                <button id="chatBtn" class="social-btn">💬 پیام‌ها <span id="chatUnreadDot" class="unread-dot hidden"></span></button>
+              </div>
+            </div>
+          </details>
+    </div>
+    <div id="tableInfo" class="table-info"></div>
+
+    <div class="controls">
+      <div id="handInfo" class="hand-info"></div>
+      <div id="votePanel" class="vote-panel hidden"></div>
+      <div id="cardChoices" class="card-choices"></div>
+      <button id="startGameBtn" class="secondary hidden" type="button">شروع دست / آس‌کشی</button>
+      <div class="turn-actions">
+        <button id="drawCardBtn" class="stand hidden" type="button">کارت بکش</button>
+        <button id="drawTwoBtn" class="stand hidden" type="button">دو کارت بده</button>
+        <button id="bankotBtn" class="stand hidden" type="button">بانکت</button>
+        <button id="standBtn" class="stand">بستم</button>
+        <button id="closeBankBtn" class="stand" style="display:none">بسته</button>
+        <button id="handoverBankBtn" class="stand hidden" type="button">تحویل بانکداری</button>
+      </div>
+      <button id="nextPlayerBtn" class="secondary" style="display:none">شروع بازی با نفر بعد</button>
+      <button id="nextRoundBtn" class="secondary">شروع دور بعد بانکداری</button>
+    </div>
+
+    <div class="poker-table">
+      <div class="table-inner">
+        <div class="bank-center">
+          <div id="bankChips" class="chips">🪙🪙🪙</div>
+          <strong id="bankAmount">0</strong>
+          <small>ژتون</small>
+          <div id="status" class="status"></div>
+        </div>
+      </div>
+      <div id="seats" class="seats"></div>
+    </div>
+
+    <div id="chatPanel" class="chat-panel hidden">
+      <div id="chatMessages" class="chat-messages"></div>
+      <div id="stickerPicker" class="sticker-picker hidden"><button type="button" data-sticker="😀">😀</button><button type="button" data-sticker="🥰">🥰</button><button type="button" data-sticker="😂">😂</button><button type="button" data-sticker="😍">😍</button><button type="button" data-sticker="😘">😘</button><button type="button" data-sticker="🥳">🥳</button><button type="button" data-sticker="😭">😭</button><button type="button" data-sticker="😎">😎</button><button type="button" data-sticker="❤️">❤️</button><button type="button" data-sticker="👍">👍</button><button type="button" data-sticker="👏">👏</button><button type="button" data-sticker="🔥">🔥</button></div>
+      <div class="chat-compose">
+        <button id="stickerBtn" type="button" title="استیکرها">😊</button>
+        <input id="chatInput" placeholder="پیام خود را بنویسید">
+        <button id="sendChat">ارسال</button>
+      </div>
+      <small id="voiceNote">وویس خاموش است.</small>
+    </div>
+
+
+  </div>
+</div>
+
+<div id="accountModal" class="rules-modal hidden">
+  <div class="rules-card">
+    <button id="accountClose" class="close">×</button>
+    <h2 id="accountTitle">حساب</h2>
+    <div id="accountBody" class="rules-content"></div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="supabase-config.js"></script>
+<script src="auth.js?v=27"></script>
+<script src="script.js?v=5"></script>
+</body>
+</html>

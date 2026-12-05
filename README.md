@@ -1,26 +1,70 @@
-# 👑 ROYAL 21
+# 🎴 بازی ۲۱ | 21Game
 
-**Premium Online Card Game**
+یک بازی کارتی آنلاین و چندنفره به زبان فارسی؛ دوستان می‌توانند وارد میز شوند، با هم بازی کنند و از طریق چت و امکانات صوتی با یکدیگر در ارتباط باشند.
 
-ROYAL 21 is the next-generation edition of the 21Game project.
+## ورود به بازی و ساخت حساب
 
-## Project principles
+برای ورود یا ثبت‌نام، از لینک زیر استفاده کنید. هر دو کار از همین صفحه انجام می‌شود:
 
-- Preserve the existing 21Game rules and gameplay logic unless a change is explicitly approved.
-- Keep the original `21GAME` repository untouched.
-- Develop and test ROYAL 21 independently.
-- Redesign the visual experience around a premium, realistic casino-table atmosphere.
-- Make mobile layout and performance first-class requirements.
+**[ورود به بازی ۲۱ / ثبت‌نام](https://mohamadam75.github.io/21GAME/)**
 
-## Migration status
+- اگر قبلاً حساب ساخته‌اید، ایمیل و رمز عبور خود را وارد کنید.
+- اگر حساب ندارید، گزینه «حساب ندارید؟ ثبت‌نام کنید» را بزنید و نام کاربری، ایمیل و رمز عبور را وارد کنید.
+- در صورت درخواست تأیید ایمیل، ابتدا ایمیل خود را تأیید کنید و سپس وارد شوید.
 
-- [x] New repository created
-- [ ] Audit the current 21GAME source and assets
-- [ ] Document gameplay rules and backend dependencies
-- [ ] Migrate the application safely
-- [ ] Redesign the interface and table experience
-- [ ] Test gameplay, accounts, realtime features, and mobile layouts
+## روش ساده بازی
 
-## Important
+1. پس از ورود، یکی از میزهای فعال را انتخاب کنید.
+2. بازیکنان برای تعیین بانکدار، مرحله «آس‌کشی» را انجام می‌دهند؛ اولین بازیکنی که آس بگیرد بانکدار می‌شود.
+3. بانکدار بانک اولیه را با سه برابر مبلغ پایه میز تأمین می‌کند.
+4. بازی از بازیکن بعد از بانکدار آغاز می‌شود. بازیکن می‌تواند کارت بکشد یا دست خود را ببندد.
+5. پس از پایان نوبت بازیکن، بانکدار کارت می‌کشد و نتیجه دست مشخص می‌شود.
+6. در پایان هر دست، برنده سهم خود را از بانک دریافت می‌کند و بازی طبق نوبت ادامه پیدا می‌کند.
 
-This repository is a separate development copy. Do not connect it to a production database, deploy it, or modify production data until the migration plan and environment separation have been reviewed.
+## ارزش کارت‌ها و قوانین اصلی
+
+- کارت‌های ۱ تا ۵ در این نسخه از بازی استفاده نمی‌شوند.
+- کارت‌های ۶ تا ۱۰ به اندازه عدد خود ارزش دارند.
+- سرباز (J) برابر ۲، بی‌بی (Q) برابر ۳ و شاه (K) برابر ۴ امتیاز است.
+- آس (A) برابر ۱۱ امتیاز محاسبه می‌شود.
+- مجموع ۲۱ امتیاز، برد بازیکن است؛ بیشتر از ۲۱ امتیاز باعث سوختن دست می‌شود.
+- دو آس در دو کارت و همچنین آس به‌همراه ۱۰، برد ویژه محسوب می‌شوند.
+- داشتن پنج کارت با مجموع دقیقاً ۲۱ نیز برد ویژه است.
+- در صورت مساوی شدن امتیازها، بانکدار برنده است.
+- بانکداری حداکثر سه دور ادامه دارد و سپس نوبت بانکدار بعدی می‌رسد.
+
+## امکانات
+
+- میزهای چندنفره با ظرفیت‌های متفاوت
+- انتخاب میز با مبلغ پایه متفاوت
+- نمایش موجودی ژتون آزمایشی
+- گفت‌وگوی متنی و استیکر
+- تماس صوتی گروهی WebRTC پس از راه‌اندازی TURN و سیاست‌های خصوصی Supabase
+- تنظیمات حساب کاربری
+
+## نکته مهم
+
+این پروژه نسخه آزمایشی بازی است و موجودی‌های نمایش‌داده‌شده **ژتون آزمایشی** هستند؛ این برنامه در حال حاضر پرداخت واقعی یا شرط‌بندی با پول واقعی انجام نمی‌دهد.
+
+## راه‌اندازی تماس صوتی با Turnix
+
+تماس صوتی از WebRTC و کانال خصوصی Supabase Realtime استفاده می‌کند. برای اتصال قابل‌اعتماد، پروژه از اعتبارنامه‌های کوتاه‌عمر TURN/STUN سرویس Turnix استفاده می‌کند.
+
+1. در [Turnix](https://turnix.io/) یک Project و API Token بسازید.
+2. توکن را فقط در Secrets پروژه Supabase با نام `TURNIX_API_TOKEN` ذخیره کنید؛ آن را در GitHub، فایل‌های فرانت‌اند یا پیام‌ها قرار ندهید.
+3. تابع Edge را منتشر کنید:
+   ```bash
+   supabase login
+   supabase link --project-ref wfznxmajcjpnhrxqkhgh
+   supabase secrets set TURNIX_API_TOKEN=...
+   supabase functions deploy voice-ice-servers
+   ```
+4. فایل `supabase/voice_security.sql` را در SQL Editor اجرا کنید تا کانال صوتی فقط برای اعضای همان میز قابل دسترسی باشد.
+5. سایت را با HTTPS باز کنید و روی دکمه وویس اجازه میکروفون بدهید.
+
+تابع Edge برای کاربر واردشده، اعتبارنامه یک‌ساعته Turnix را از سمت سرور می‌گیرد. توکن API هرگز به مرورگر فرستاده نمی‌شود. اعتبارنامه‌های ICE فقط در حافظه صفحه نگهداری و پیش از انقضا تازه‌سازی می‌شوند.
+
+## لینک‌ها
+
+- [ورود و ثبت‌نام در بازی](https://mohamadam75.github.io/21GAME/)
+- [مخزن پروژه در GitHub](https://github.com/mohamadam75/21GAME)
