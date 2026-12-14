@@ -1,6 +1,6 @@
-/*
- * Royal21 Supabase client settings.
- * Browser-safe values only. Never put a Supabase secret or service_role key here.
+/* Supabase intentionally disabled in ROYAL21.
+ * Never point this copy at 21GAME production. The Appwrite backend migration
+ * must be completed before enabling any data access.
  */
-window.SUPABASE_URL = "https://pjhxglugadiswbxopiwj.supabase.co";
-window.SUPABASE_ANON_KEY = "sb_publishable_gyLojEF_QhZNYae4VfZUIw_IXsO3xIq";
+window.SUPABASE_URL = "";
+window.SUPABASE_ANON_KEY = "";
