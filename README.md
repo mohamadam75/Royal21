@@ -1,70 +1,15 @@
-# 🎴 رویال ۲۱ | Royal21
+# ROYAL21
 
-بازی کارتی آنلاین و چندنفره به زبان فارسی؛ بازیکنان می‌توانند وارد میز شوند، بازی کنند و از طریق چت و امکانات صوتی با یکدیگر در ارتباط باشند.
+ROYAL21 is an independent copy of the 21GAME application code and game rules.
 
-## ورود به بازی و ساخت حساب
+## Separation
+- Game rules and UI source are copied from the 21GAME repository.
+- Runtime backend is being migrated to the independent Appwrite project in Frankfurt.
+- Appwrite project: `6b20532c000a7634d50d`; TablesDB database: `royal21`.
+- No 21GAME accounts, passwords, wallet balances, ledger rows, requests, reports, votes, or match history are copied.
+- The 21GAME repository and production backend are not modified.
 
-پس از انتشار سایت، از نشانی اختصاصی Royal21 برای ورود یا ثبت‌نام استفاده کنید. حساب‌های کاربری این پروژه در Supabase مستقل Royal21 نگهداری می‌شوند و با حساب‌ها و اطلاعات 21GAME مشترک نیستند.
+## Current migration status
+Source application files and SQL game-engine definitions are preserved in this branch as migration references. The browser Supabase connection is disabled to prevent accidental access to 21GAME. Appwrite authentication, trusted game actions, realtime updates, chat, voice signaling, and acceptance tests must be completed before this branch is playable.
 
-- اگر قبلاً در Royal21 حساب ساخته‌اید، ایمیل و رمز عبور خود را وارد کنید.
-- اگر حساب ندارید، گزینه ثبت‌نام را بزنید و نام کاربری، ایمیل و رمز عبور را وارد کنید.
-- در صورت درخواست تأیید ایمیل، ابتدا ایمیل خود را تأیید کنید و سپس وارد شوید.
-
-## روش ساده بازی
-
-1. پس از ورود، یکی از میزهای فعال را انتخاب کنید.
-2. بازیکنان برای تعیین بانکدار، مرحله «آس‌کشی» را انجام می‌دهند؛ اولین بازیکنی که آس بگیرد بانکدار می‌شود.
-3. بانکدار بانک اولیه را با سه برابر مبلغ پایه میز تأمین می‌کند.
-4. بازی از بازیکن بعد از بانکدار آغاز می‌شود. بازیکن می‌تواند کارت بکشد یا دست خود را ببندد.
-5. پس از پایان نوبت بازیکن، بانکدار کارت می‌کشد و نتیجه دست مشخص می‌شود.
-6. در پایان هر دست، برنده سهم خود را از بانک دریافت می‌کند و بازی طبق نوبت ادامه پیدا می‌کند.
-
-## ارزش کارت‌ها و قوانین اصلی
-
-- کارت‌های ۱ تا ۵ در این نسخه از بازی استفاده نمی‌شوند.
-- کارت‌های ۶ تا ۱۰ به اندازه عدد خود ارزش دارند.
-- سرباز (J) برابر ۲، بی‌بی (Q) برابر ۳ و شاه (K) برابر ۴ امتیاز است.
-- آس (A) برابر ۱۱ امتیاز محاسبه می‌شود.
-- مجموع ۲۱ امتیاز، برد بازیکن است؛ بیشتر از ۲۱ امتیاز باعث سوختن دست می‌شود.
-- دو آس در دو کارت و همچنین آس به‌همراه ۱۰، برد ویژه محسوب می‌شوند.
-- داشتن پنج کارت با مجموع دقیقاً ۲۱ نیز برد ویژه است.
-- در صورت مساوی شدن امتیازها، بانکدار برنده است.
-- بانکداری حداکثر سه دور ادامه دارد و سپس نوبت بانکدار بعدی می‌رسد.
-
-## امکانات
-
-- میزهای چندنفره با ظرفیت‌های متفاوت
-- انتخاب میز با مبلغ پایه متفاوت
-- حساب کاربری و کیف ژتون مستقل
-- گفت‌وگوی متنی و استیکر
-- تماس صوتی گروهی WebRTC پس از راه‌اندازی TURN و سیاست‌های خصوصی Supabase
-- تنظیمات حساب کاربری
-
-## نکته مهم
-
-موجودی‌های نمایش‌داده‌شده ژتون بازی هستند. پرداخت یا شرط‌بندی با پول واقعی در این نسخه فعال نیست.
-
-## راه‌اندازی تماس صوتی با Turnix
-
-تماس صوتی از WebRTC و کانال خصوصی Supabase Realtime استفاده می‌کند. برای اتصال قابل‌اعتماد، پروژه از اعتبارنامه‌های کوتاه‌عمر TURN/STUN سرویس Turnix استفاده می‌کند.
-
-1. در [Turnix](https://turnix.io/) یک Project و API Token بسازید.
-2. توکن را فقط در Secrets پروژه Supabase مستقل Royal21 با نام `TURNIX_API_TOKEN` ذخیره کنید؛ آن را در GitHub، فایل‌های فرانت‌اند یا پیام‌ها قرار ندهید.
-3. تابع Edge را برای پروژه Royal21 منتشر کنید:
-   ```bash
-   supabase login
-   supabase link --project-ref pjhxglugadiswbxopiwj
-   supabase secrets set TURNIX_API_TOKEN=...
-   supabase functions deploy voice-ice-servers
-   ```
-4. فایل `supabase/voice_security.sql` را در SQL Editor همان پروژه اجرا کنید.
-5. سایت را با HTTPS باز کنید و روی دکمه وویس اجازه میکروفون بدهید.
-
-تابع Edge برای کاربر واردشده، اعتبارنامه یک‌ساعته Turnix را از سمت سرور می‌گیرد. توکن API هرگز به مرورگر فرستاده نمی‌شود.
-
-## لینک‌ها
-
-- [مخزن اختصاصی Royal21 در GitHub](https://github.com/mohamadam75/Royal21)
-- [پروژه مستقل Royal21 در Supabase](https://supabase.com/dashboard/project/pjhxglugadiswbxopiwj)
-
-این پروژه از دیتابیس، کاربران، کیف ژتون، گزارش‌ها و توابع سروری مستقل استفاده می‌کند و نباید به پروژه 21GAME متصل شود.
+See `APPWRITE_SETUP.md`. Never place Appwrite API keys, service secrets, or TURN provider tokens in browser code.
